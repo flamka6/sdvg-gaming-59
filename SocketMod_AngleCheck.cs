@@ -1,0 +1,32 @@
+// DecompilerFi decompiler from Assembly-CSharp.dll class: SocketMod_AngleCheck
+using UnityEngine;
+
+public class SocketMod_AngleCheck : SocketMod
+{
+	public bool wantsAngle = true;
+
+	public Vector3 worldNormal = Vector3.up;
+
+	public float withinDegrees = 45f;
+
+	private void OnDrawGizmosSelected()
+	{
+		Gizmos.matrix = base.transform.localToWorldMatrix;
+		Gizmos.color = Color.yellow;
+		Gizmos.DrawFrustum(Vector3.zero, withinDegrees, 0f, 1f, 1f);
+	}
+
+	public override bool DoCheck(Construction.Placement place)
+	{
+		float num = worldNormal.DotDegrees(place.rotation * Vector3.up);
+		if (num < withinDegrees)
+		{
+			return true;
+		}
+		Construction.lastPlacementError = "Failed Check: AngleCheck";
+		if (UnityEngine.Input.GetKey(KeyCode.KeypadDivide))
+		{
+		}
+		return false;
+	}
+}

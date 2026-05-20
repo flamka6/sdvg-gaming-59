@@ -1,0 +1,32 @@
+// DecompilerFi decompiler from Assembly-CSharp.dll class: AssetStorage
+using UnityEngine;
+
+public static class AssetStorage
+{
+	public static void Save<T>(ref T asset, string path) where T : Object
+	{
+		if ((bool)(Object)asset)
+		{
+		}
+	}
+
+	public static void Save(ref Texture2D asset, string path, bool linear, bool compress)
+	{
+		if ((bool)asset)
+		{
+		}
+	}
+
+	public static void Load<T>(ref T asset, string path) where T : Object
+	{
+	}
+
+	public static void Delete<T>(ref T asset) where T : Object
+	{
+		if ((bool)(Object)asset)
+		{
+			UnityEngine.Object.Destroy(asset);
+			asset = (T)null;
+		}
+	}
+}

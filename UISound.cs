@@ -1,0 +1,28 @@
+// DecompilerFi decompiler from Assembly-CSharp.dll class: UISound
+using UnityEngine;
+
+public static class UISound
+{
+	private static AudioSource source;
+
+	private static AudioSource GetAudioSource()
+	{
+		if (source != null)
+		{
+			return source;
+		}
+		GameObject gameObject = new GameObject("UISound");
+		source = gameObject.AddComponent<AudioSource>();
+		source.spatialBlend = 0f;
+		source.volume = 1f;
+		return source;
+	}
+
+	public static void Play(AudioClip clip)
+	{
+		if (!(clip == null))
+		{
+			GetAudioSource().PlayOneShot(clip);
+		}
+	}
+}

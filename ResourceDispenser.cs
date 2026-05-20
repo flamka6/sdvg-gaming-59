@@ -1,0 +1,93 @@
+// DecompilerFi decompiler from Assembly-CSharp.dll class: ResourceDispenser
+using System;
+using System.Collections.Generic;
+
+public class ResourceDispenser : EntityComponent<BaseEntity>
+{
+	public enum GatherType
+	{
+		Tree,
+		Ore,
+		Flesh,
+		UNSET,
+		LAST
+	}
+
+	[Serializable]
+	public class GatherPropertyEntry
+	{
+		public float gatherDamage;
+
+		public float destroyFraction;
+
+		public float conditionLost;
+	}
+
+	[Serializable]
+	public class GatherProperties
+	{
+		public GatherPropertyEntry Tree;
+
+		public GatherPropertyEntry Ore;
+
+		public GatherPropertyEntry Flesh;
+
+		public float GetProficiency()
+		{
+			float num = 0f;
+			for (int i = 0; i < 3; i++)
+			{
+				GatherPropertyEntry fromIndex = GetFromIndex(i);
+				float num2 = fromIndex.gatherDamage * fromIndex.destroyFraction;
+				if (num2 > 0f)
+				{
+					num += fromIndex.gatherDamage / num2;
+				}
+			}
+			return num;
+		}
+
+		public bool Any()
+		{
+			for (int i = 0; i < 3; i++)
+			{
+				GatherPropertyEntry fromIndex = GetFromIndex(i);
+				if (fromIndex.gatherDamage > 0f || fromIndex.conditionLost > 0f)
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
+		public GatherPropertyEntry GetFromIndex(int index)
+		{
+			return GetFromIndex((GatherType)index);
+		}
+
+		public GatherPropertyEntry GetFromIndex(GatherType index)
+		{
+			switch (index)
+			{
+			case GatherType.Tree:
+				return Tree;
+			case GatherType.Ore:
+				return Ore;
+			case GatherType.Flesh:
+				return Flesh;
+			default:
+				return null;
+			}
+		}
+	}
+
+	public GatherType gatherType = GatherType.UNSET;
+
+	public List<ItemAmount> containedItems;
+
+	public float fractionRemaining = 1f;
+
+	private float categoriesRemaining;
+
+	private float startingItemCounts;
+}

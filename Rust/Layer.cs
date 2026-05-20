@@ -1,0 +1,39 @@
+// DecompilerFi decompiler from Assembly-CSharp.dll class: Rust.Layer
+namespace Rust
+{
+	public enum Layer
+	{
+		Default,
+		TransparentFX,
+		Ignore_Raycast,
+		Reserved1,
+		Water,
+		UI,
+		Reserved2,
+		Reserved3,
+		Deployed,
+		Ragdoll,
+		Invisible,
+		AI,
+		Player_Movement,
+		Player_Interaction,
+		Game_Trace,
+		Sky,
+		World,
+		Player_Server,
+		Trigger,
+		Player_Model_Rendering,
+		Grass,
+		Construction,
+		Construction_Socket,
+		Terrain,
+		Guide,
+		Terrain_Trigger,
+		Debris,
+		Resource,
+		Construction_Trigger,
+		Prevent_Building,
+		Tree,
+		Construction_Skin
+	}
+}

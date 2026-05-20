@@ -1,0 +1,132 @@
+// DecompilerFi decompiler from Assembly-CSharp.dll class: Windows.ConsoleInput
+using System;
+using UnityEngine;
+
+namespace Windows
+{
+	public class ConsoleInput
+	{
+		public string inputString = string.Empty;
+
+		public string[] statusText = new string[3]
+		{
+			string.Empty,
+			string.Empty,
+			string.Empty
+		};
+
+		internal float nextUpdate;
+
+		public bool valid => Console.BufferWidth > 0;
+
+		public int lineWidth => Console.BufferWidth;
+
+		public event Action<string> OnInputText;
+
+		public void ClearLine(int numLines)
+		{
+			Console.CursorLeft = 0;
+			Console.Write(new string(' ', lineWidth * numLines));
+			Console.CursorTop -= numLines;
+			Console.CursorLeft = 0;
+		}
+
+		public void RedrawInputLine()
+		{
+			Console.ForegroundColor = ConsoleColor.White;
+			Console.CursorTop++;
+			for (int i = 0; i < statusText.Length; i++)
+			{
+				Console.CursorLeft = 0;
+				Console.Write(statusText[i].PadRight(lineWidth));
+			}
+			Console.CursorTop -= statusText.Length + 1;
+			Console.CursorLeft = 0;
+			Console.BackgroundColor = ConsoleColor.Black;
+			Console.ForegroundColor = ConsoleColor.Green;
+			ClearLine(1);
+			if (inputString.Length != 0)
+			{
+				if (inputString.Length < lineWidth - 2)
+				{
+					Console.Write(inputString);
+				}
+				else
+				{
+					Console.Write(inputString.Substring(inputString.Length - (lineWidth - 2)));
+				}
+			}
+		}
+
+		internal void OnBackspace()
+		{
+			if (inputString.Length >= 1)
+			{
+				inputString = inputString.Substring(0, inputString.Length - 1);
+				RedrawInputLine();
+			}
+		}
+
+		internal void OnEscape()
+		{
+			inputString = string.Empty;
+			RedrawInputLine();
+		}
+
+		internal void OnEnter()
+		{
+			ClearLine(statusText.Length);
+			Console.ForegroundColor = ConsoleColor.Green;
+			Console.WriteLine("> " + inputString);
+			string obj = inputString;
+			inputString = string.Empty;
+			if (this.OnInputText != null)
+			{
+				this.OnInputText(obj);
+			}
+			RedrawInputLine();
+		}
+
+		public void Update()
+		{
+			if (valid)
+			{
+				if (nextUpdate < Time.realtimeSinceStartup)
+				{
+					RedrawInputLine();
+					nextUpdate = Time.realtimeSinceStartup + 0.5f;
+				}
+				try
+				{
+					if (!Console.KeyAvailable)
+					{
+						return;
+					}
+				}
+				catch (Exception)
+				{
+					return;
+					IL_004d:;
+				}
+				ConsoleKeyInfo consoleKeyInfo = Console.ReadKey();
+				if (consoleKeyInfo.Key == ConsoleKey.Enter)
+				{
+					OnEnter();
+				}
+				else if (consoleKeyInfo.Key == ConsoleKey.Backspace)
+				{
+					OnBackspace();
+				}
+				else if (consoleKeyInfo.Key == ConsoleKey.Escape)
+				{
+					OnEscape();
+				}
+				else if (consoleKeyInfo.KeyChar != 0)
+				{
+					inputString += consoleKeyInfo.KeyChar;
+					RedrawInputLine();
+				}
+			}
+		}
+	}
+}
